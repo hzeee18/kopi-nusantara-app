@@ -15,16 +15,6 @@ import 'login_state.dart';
 import 'auth_controller.dart';
 import 'auth_state.dart';
 
-final dioProvider = Provider<Dio>((ref) {
-  return Dio(
-    BaseOptions(
-      baseUrl: 'https://api.kopi-nusantara.com',
-      connectTimeout: const Duration(seconds: 30),
-      receiveTimeout: const Duration(seconds: 30),
-    ),
-  );
-});
-
 final authRemoteDataSourceProvider = Provider<AuthRemoteDataSource>((ref) {
   final logger = ref.watch(taggedLoggerProvider('AuthRemoteDataSource'));
   return AuthRemoteDataSourceImpl(logger);
